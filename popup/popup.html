@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header id="bar">
+    <button id="back" title="返回上一级" disabled>↑ 上一级</button>
+    <select id="folderSelect" title="选择要展示的收藏夹"></select>
+    <input id="search" type="text" placeholder="过滤…" autocomplete="off" />
+  </header>
+  <main id="grid" tabindex="0"></main>
+  <div id="empty" hidden>这个文件夹里没有书签</div>
+</body>
+<script src="popup.js"></script>
+</html>

@@ -1,0 +1,108 @@
+:root {
+  --row-h: 28px;      /* 每个书签行的高度 */
+  --col-w: 260px;     /* 每列宽度 */
+  --gap: 4px;
+  --bar-h: 45px;      /* 顶部工具条高度 */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font: 14px/1.4 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #1f2328;
+  background: #fff;
+}
+
+#bar {
+  display: flex;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+}
+
+#bar button,
+#bar select,
+#bar input {
+  height: 28px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 0 8px;
+  font: inherit;
+  outline: none;
+  background: #fff;
+}
+
+#bar button {
+  flex: 0 0 auto;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#bar button:hover:not(:disabled) { background: #f0f3ff; border-color: #6b7cff; }
+#bar button:disabled { color: #b0b7bf; cursor: default; }
+
+#bar select { max-width: 200px; flex: 0 1 auto; }
+#bar input { flex: 1 1 auto; min-width: 60px; }
+#bar select:focus,
+#bar input:focus { border-color: #6b7cff; }
+
+/* 核心：垂直填满一列后自动换到下一列，高度铺满整个视口 */
+#grid {
+  display: flex;
+  flex-flow: column wrap;      /* 从上到下填充，满了换列 */
+  align-content: flex-start;
+  height: calc(100vh - var(--bar-h));
+  gap: var(--gap);
+  padding: 8px;
+  overflow-x: auto;            /* 列太多时横向滚动 */
+  overflow-y: hidden;
+  outline: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: var(--col-w);
+  height: var(--row-h);
+  padding: 0 6px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.item:hover { background: #f0f3ff; }
+.item:focus { background: #e4e9ff; outline: none; }
+
+.item img,
+.item .fallback {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border-radius: 3px;
+}
+.item .fallback {
+  background: #d0d7de;
+  display: inline-block;
+}
+.item .title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 子文件夹标题（层级里嵌套的文件夹） */
+.item.folder .title { font-weight: 600; }
+.item.folder .fallback { background: #f5c451; }
+
+#empty {
+  padding: 24px;
+  text-align: center;
+  color: #8b949e;
+}
