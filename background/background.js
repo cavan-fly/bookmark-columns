@@ -1,5 +1,5 @@
-// 点工具栏图标时，在新标签页打开整页视图。
-// 如果已经开着一个，就切过去，避免开一堆重复标签。
+// When the toolbar icon is clicked, open the full-page view in a new tab.
+// If one is already open, switch to it to avoid piling up duplicate tabs.
 const PAGE_URL = chrome.runtime.getURL("popup/popup.html");
 
 chrome.action.onClicked.addListener(async () => {

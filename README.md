@@ -1,56 +1,56 @@
-# 书签多列展示 (Bookmark Columns)
+# Bookmark Columns
 
-**简体中文** | [English](README.en.md)
+**English** | [简体中文](README.zh-CN.md)
 
-一个 Chrome 扩展：点工具栏图标，在整页标签里把某个收藏夹的书签**按屏幕高度自动分成多列**展示，不再是一长列排到屏幕外。
+A Chrome extension: click the toolbar icon to open a full-page view that lays out a bookmark folder in **multiple columns that wrap automatically by screen height** — no more a single long list running off the bottom of the screen.
 
-> 为什么不是改造原生书签栏的下拉菜单？因为 Chrome 不开放修改浏览器原生 UI 的接口，任何扩展都改不了那个下拉列。所以本扩展用一个自己绘制的整页视图来替代它。
+> Why not restyle the native bookmark-bar dropdown? Chrome exposes no API for extensions to modify the browser's native UI, so no extension can change that dropdown. This extension replaces it with its own full-page view instead.
 
-## 功能
+## Features
 
-- 📚 选择任意收藏夹文件夹，内容按高度自动分多列，铺满整个页面
-- 🔍 顶部过滤框快速筛选
-- 📁 点子文件夹钻进去，「↑ 上一级」返回
-- 🖱️ 点书签开新标签页；`Ctrl/中键`点 = 后台打开
-- 💾 记住上次选的文件夹
-- 🔒 纯本地运行，不收集、不上传任何数据
+- 📚 Pick any bookmark folder; its contents auto-flow into multiple columns filling the whole page
+- 🔍 Instant filter box at the top
+- 📁 Click a subfolder to drill in, "↑ Up" to go back
+- 🖱️ Click a bookmark to open it in a new tab; `Ctrl`/middle-click to open in the background
+- 💾 Remembers the last folder you selected
+- 🔒 Runs entirely locally — collects and uploads nothing
 
-## 安装（开发者模式加载）
+## Installation (load unpacked)
 
-本扩展未上架应用商店，通过"加载已解压的扩展程序"安装：
+This extension is not on the Chrome Web Store. Install it via "Load unpacked":
 
-1. 下载本项目（点绿色 **Code → Download ZIP**，或 `git clone`），解压到一个**固定不会删的文件夹**
-2. 打开 Chrome，地址栏输入 `chrome://extensions/` 回车
-3. 打开右上角的 **开发者模式** 开关
-4. 点左上角 **加载已解压的扩展程序**
-5. 选择解压出来的 `bookmark-columns` 文件夹（里面要有 `manifest.json`）
-6. 点地址栏右侧的拼图图标 🧩，把「书签多列展示」**图钉固定** 📌 到工具栏
+1. Download this project (green **Code → Download ZIP**, or `git clone`) and unzip it to a **folder you won't delete**
+2. Open Chrome and go to `chrome://extensions/`
+3. Turn on **Developer mode** (top-right toggle)
+4. Click **Load unpacked** (top-left)
+5. Select the `bookmark-columns` folder (it must contain `manifest.json`)
+6. Click the puzzle icon 🧩 next to the address bar and **pin** 📌 "Bookmark Columns" to the toolbar
 
-> Edge 用户同样适用：`edge://extensions/` → 开发者模式 → 加载解压缩的扩展。
+> Edge works the same way: `edge://extensions/` → Developer mode → Load unpacked.
 
-## 使用
+## Usage
 
-点工具栏上的图标 → 在新标签页打开整页 → 顶部下拉选收藏夹即可。
+Click the toolbar icon → a full-page tab opens → pick a folder from the dropdown at the top.
 
-## 权限说明
+## Permissions
 
-| 权限 | 用途 |
+| Permission | Purpose |
 |---|---|
-| `bookmarks` | 读取你的收藏夹以便展示（只读） |
-| `tabs` | 点书签时打开新标签页 |
-| `favicon` | 显示每个书签的网站图标 |
-| `storage` | 记住你上次选择的文件夹 |
+| `bookmarks` | Read your bookmarks to display them (read-only) |
+| `tabs` | Open a new tab when you click a bookmark |
+| `favicon` | Show each bookmark's website icon |
+| `storage` | Remember the last folder you selected |
 
-所有数据仅保存在你本地浏览器中，扩展不含任何网络上传行为。
+All data stays in your local browser. The extension makes no network uploads.
 
-## 常见问题
+## FAQ
 
-**Q: Chrome 提示"请停用开发者模式下的扩展程序"？**
-A: 这是 Chrome 对非商店扩展的例行提示，点"取消"即可，不影响使用。
+**Q: Chrome warns "Disable developer mode extensions"?**
+A: That's Chrome's routine notice for non-store extensions. Click "Cancel" — it doesn't affect functionality.
 
-**Q: 弹出来还是很小的窗口？**
-A: 请在 `chrome://extensions/` 找到本扩展点 **重载 ⟳**，确保加载的是最新版本。
+**Q: It still opens as a tiny popup?**
+A: Go to `chrome://extensions/`, find this extension and click **Reload ⟳** to make sure the latest version is loaded.
 
-## 许可
+## License
 
-MIT License，随意使用和修改。
+MIT License — use and modify freely.

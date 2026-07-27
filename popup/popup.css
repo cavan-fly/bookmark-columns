@@ -1,8 +1,8 @@
 :root {
-  --row-h: 28px;      /* 每个书签行的高度 */
-  --col-w: 260px;     /* 每列宽度 */
+  --row-h: 28px;      /* height of each bookmark row */
+  --col-w: 260px;     /* width of each column */
   --gap: 4px;
-  --bar-h: 45px;      /* 顶部工具条高度 */
+  --bar-h: 45px;      /* height of the top toolbar */
 }
 
 * { box-sizing: border-box; }
@@ -51,15 +51,15 @@ html, body {
 #bar select:focus,
 #bar input:focus { border-color: #6b7cff; }
 
-/* 核心：垂直填满一列后自动换到下一列，高度铺满整个视口 */
+/* Core: fill a column top-to-bottom, then wrap to the next; height fills the whole viewport */
 #grid {
   display: flex;
-  flex-flow: column wrap;      /* 从上到下填充，满了换列 */
+  flex-flow: column wrap;      /* fill top-to-bottom, wrap to a new column when full */
   align-content: flex-start;
   height: calc(100vh - var(--bar-h));
   gap: var(--gap);
   padding: 8px;
-  overflow-x: auto;            /* 列太多时横向滚动 */
+  overflow-x: auto;            /* scroll horizontally when there are many columns */
   overflow-y: hidden;
   outline: none;
 }
@@ -97,7 +97,7 @@ html, body {
   text-overflow: ellipsis;
 }
 
-/* 子文件夹标题（层级里嵌套的文件夹） */
+/* Subfolder titles (folders nested inside the hierarchy) */
 .item.folder .title { font-weight: 600; }
 .item.folder .fallback { background: #f5c451; }
 

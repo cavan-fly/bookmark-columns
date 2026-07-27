@@ -4,17 +4,17 @@ const searchInput = document.getElementById("search");
 const emptyBox = document.getElementById("empty");
 const backBtn = document.getElementById("back");
 
-let currentFolderId = null;   // 当前展示的文件夹 id
-let currentParentId = null;   // 当前文件夹的父级 id（用于“上一级”）
-let currentChildren = [];     // 当前文件夹的直接子节点
+let currentFolderId = null;   // id of the folder currently shown
+let currentParentId = null;   // parent id of the current folder (for "Up")
+let currentChildren = [];     // direct children of the current folder
 
-/* ---------- 收藏夹树 & 文件夹下拉 ---------- */
+/* ---------- Bookmark tree & folder dropdown ---------- */
 
-// 把书签树里所有“文件夹”节点收集出来，带缩进层级，填进下拉框
+// Collect every "folder" node from the bookmark tree, with indent depth, into the dropdown
 function collectFolders(node, depth, out) {
   for (const child of node.children || []) {
-    if (child.children) {                       // 有 children 即为文件夹
-      out.push({ id: child.id, title: child.title || "(未命名)", depth });
+    if (child.children) {                       // having children means it's a folder
+      out.push({ id: child.id, title: child.title || "(Untitled)", depth });
       collectFolders(child, depth + 1, out);
     }
   }
@@ -29,7 +29,7 @@ async function buildFolderSelect() {
   for (const f of folders) {
     const opt = document.createElement("option");
     opt.value = f.id;
-    opt.textContent = "  ".repeat(f.depth) + f.title;
+    opt.textContent = "  ".repeat(f.depth) + f.title;
     folderSelect.appendChild(opt);
   }
 
@@ -42,7 +42,7 @@ async function buildFolderSelect() {
   folderSelect.value = currentFolderId || "";
 }
 
-/* ---------- 渲染 ---------- */
+/* ---------- Rendering ---------- */
 
 function faviconUrl(pageUrl) {
   const u = new URL(chrome.runtime.getURL("/_favicon/"));
@@ -52,7 +52,7 @@ function faviconUrl(pageUrl) {
 }
 
 function makeItem(node) {
-  // getChildren 返回的文件夹节点不带 children 字段，只能靠有没有 url 判断
+  // Folder nodes from getChildren carry no children field, so detect by absence of url
   const isFolder = !node.url;
   const el = document.createElement(isFolder ? "div" : "a");
   el.className = "item" + (isFolder ? " folder" : "");
@@ -77,12 +77,12 @@ function makeItem(node) {
 
   const title = document.createElement("span");
   title.className = "title";
-  title.textContent = node.title || (isFolder ? "(未命名文件夹)" : node.url);
+  title.textContent = node.title || (isFolder ? "(Untitled folder)" : node.url);
   el.appendChild(title);
 
   const activate = (e, background) => {
     if (isFolder) {
-      goToFolder(node.id);   // 点子文件夹 = 进入该文件夹
+      goToFolder(node.id);   // clicking a subfolder = drill into it
     } else {
       e.preventDefault();
       chrome.tabs.create({ url: node.url, active: !background });
@@ -112,7 +112,7 @@ function render(children) {
   grid.hidden = list.length === 0;
 }
 
-// 统一的“切换到某文件夹”入口：更新 id、下拉、存储，再加载
+// Single entry point for "switch to a folder": update id, dropdown, storage, then load
 function goToFolder(id) {
   currentFolderId = id;
   folderSelect.value = id;
@@ -124,7 +124,7 @@ function goToFolder(id) {
 async function loadFolder() {
   if (!currentFolderId) { render([]); currentParentId = null; updateBack(); return; }
 
-  // 取当前文件夹的父级 id（"0" 是书签树的绝对根，不能再往上）
+  // Get the current folder's parent id ("0" is the absolute root of the bookmark tree — can't go higher)
   const [self] = await chrome.bookmarks.get(currentFolderId);
   currentParentId = (self && self.parentId && self.parentId !== "0") ? self.parentId : null;
   updateBack();
@@ -137,7 +137,7 @@ function updateBack() {
   backBtn.disabled = !currentParentId;
 }
 
-/* ---------- 事件 ---------- */
+/* ---------- Events ---------- */
 
 folderSelect.addEventListener("change", () => goToFolder(folderSelect.value));
 
@@ -147,7 +147,7 @@ backBtn.addEventListener("click", () => {
 
 searchInput.addEventListener("input", () => render(currentChildren));
 
-/* ---------- 启动 ---------- */
+/* ---------- Startup ---------- */
 
 (async () => {
   await buildFolderSelect();
